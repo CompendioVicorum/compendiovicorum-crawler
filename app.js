@@ -6,6 +6,8 @@ const MongoClient = require('mongodb').MongoClient
 
 const config = require('./config')
 const utils = require('./utils')
+const retry = require('./retry')
+const pkg = require('./package.json')
 const cheerioOptions = {
   normalizeWhitespace: true
 }
@@ -15,8 +17,27 @@ const mediaWikiClient = new Bot({
   protocol: 'https',
   server: 'it.wikipedia.org', // host name of MediaWiki-powered site
   path: '/w', // path to api.php script
+  // Wikimedia throttles generic library user agents, see
+  // https://meta.wikimedia.org/wiki/User-Agent_policy
+  userAgent: pkg.name + '/' + pkg.version + ' (https://github.com/' + pkg.repository + ')',
   debug: false // is more verbose when set to true
 })
+
+/**
+ * Call the MediaWiki API, retrying with a growing delay when the call fails
+ * (e.g. when Wikipedia answers 429 Too Many Requests).
+ * @param description What is being loaded, for the logs.
+ * @param task A function that makes the call with the given callback.
+ * @param callback Called with the call's results, or with its last error.
+ */
+function callWithRetry (description, task, callback) {
+  retry(task, {
+    onRetry: function (err, attempt, delay) {
+      console.log('Loading ' + description + ' failed (' + err.message + '), retrying in ' +
+        (delay / 1000) + 's (attempt ' + (attempt + 1) + ' of ' + retry.defaults.attempts + ')')
+    }
+  }, callback)
+}
 
 // Connection URL
 const mongodb = config.mongodb
@@ -47,14 +68,9 @@ MongoClient.connect(url, function (err, client) {
 
   async.waterfall([
     function (callback) {
-      mediaWikiClient.getPagesByPrefix('Comuni_d\'Italia_(', function (err, data) {
-        // error handling
-        if (err) {
-          console.error(err)
-        } else {
-          callback(null, data)
-        }
-      })
+      callWithRetry('the comuni lists', function (done) {
+        mediaWikiClient.getPagesByPrefix('Comuni_d\'Italia_(', done)
+      }, callback)
     },
     function (data, callback) {
       // Iterate over lists
@@ -68,11 +84,12 @@ MongoClient.connect(url, function (err, client) {
         }
 
         // Find all comuni
-        mediaWikiClient.api.call(params, function (err, info, next, data) {
+        callWithRetry("'" + title + "'", function (done) {
+          mediaWikiClient.api.call(params, done)
+        }, function (err, info, next, data) {
           // error handling
           if (err) {
-            console.error(err)
-            return
+            return seriesCallback(err)
           }
 
           const $ = cheerio.load(data.parse.text['*'], cheerioOptions)
@@ -130,13 +147,12 @@ function callApiForComune (comunePage, seriesCallback, collection) {
     prop: 'text',
     redirects: ''
   }
-  mediaWikiClient.api.call(params, function (err, info, next, data) {
+  callWithRetry("'" + comunePage + "'", function (done) {
+    mediaWikiClient.api.call(params, done)
+  }, function (err, info, next, data) {
     // error handling
     if (err) {
-      console.error(err)
-      console.log('Recalling for comune: ', comunePage)
-      callApiForComune(comunePage, seriesCallback)
-      return
+      return seriesCallback(err)
     }
 
     // Load all the info about the comuni

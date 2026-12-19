@@ -27,6 +27,7 @@
     "README.md",
     "app.js",
     "config.js",
+    "retry.js",
     "utils.js"
   ],
   "license": "GPL-2.0",
