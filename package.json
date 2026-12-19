@@ -26,6 +26,7 @@
     "README.md",
     "app.js",
     "config.js",
+    "parser.js",
     "retry.js",
     "utils.js"
   ],

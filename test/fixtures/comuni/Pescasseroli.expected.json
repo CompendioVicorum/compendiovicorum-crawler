@@ -1,0 +1,45 @@
+{
+  "nome": "Pescasseroli",
+  "stemma": "https://thumb.wikimedia.org/wikipedia/it/1/18/Pescasseroli-Stemma.png",
+  "bandiera": "https://thumb.wikimedia.org/wikipedia/it/9/9e/Pescasseroli-Gonfalone.png",
+  "stato": "Italia",
+  "regione": "Abruzzo",
+  "provincia": "L'Aquila",
+  "sindaco": {
+    "nome": "Giuseppe Sipari",
+    "partito": "Lista civica Comunità attiva per Pescasseroli",
+    "inizioCarica": "13/06/2022"
+  },
+  "latitudine": "41°48′18″N",
+  "longitudine": "13°47′23″E",
+  "altitudine": "1 167 m s.l.m.",
+  "superficie": "91,17 km²",
+  "abitanti": "1 968",
+  "censimento": "31-8-2026",
+  "densita": "21,59 ab./km²",
+  "comuniConfinanti": [
+    "Alvito (FR)",
+    "Bisegna",
+    "Campoli Appennino (FR)",
+    "Gioia dei Marsi",
+    "Lecce nei Marsi",
+    "Opi",
+    "San Donato Val di Comino (FR)",
+    "Scanno",
+    "Villavallelonga"
+  ],
+  "codicePostale": [
+    "67032"
+  ],
+  "prefisso": "0863",
+  "fusoOrario": "UTC+1",
+  "codiceIstat": "066068",
+  "codCatastale": "G484",
+  "targa": "AQ",
+  "classificazioneSismica": "zona 1 (sismicità alta)",
+  "classificazioneClimatica": "zona F, 3 531 GG",
+  "nomeAbitanti": "pescasserolesi",
+  "patrono": "san Paolo",
+  "giornoFestivo": "30 giugno",
+  "sitoIstituzionale": "http://www.comune.pescasseroli.aq.it"
+}

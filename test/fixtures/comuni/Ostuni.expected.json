@@ -1,0 +1,41 @@
+{
+  "nome": "Ostuni",
+  "stemma": "https://thumb.wikimedia.org/wikipedia/commons/7/74/Ostuni-Stemma.svg",
+  "stato": "Italia",
+  "regione": "Puglia",
+  "provincia": "Brindisi",
+  "sindaco": {
+    "nome": "Pasqua Erminia Cicoria",
+    "partito": "commissario prefettizio",
+    "inizioCarica": "28/04/2026"
+  },
+  "latitudine": "40°43′56″N",
+  "longitudine": "17°34′40″E",
+  "altitudine": "218 m s.l.m.",
+  "superficie": "225,56 km²",
+  "abitanti": "29 761",
+  "censimento": "31-7-2026",
+  "densita": "131,94 ab./km²",
+  "comuniConfinanti": [
+    "Carovigno",
+    "Ceglie Messapica",
+    "Cisternino",
+    "Fasano",
+    "Martina Franca (TA)",
+    "San Michele Salentino",
+    "San Vito dei Normanni"
+  ],
+  "codicePostale": [
+    "72017"
+  ],
+  "prefisso": "0831",
+  "fusoOrario": "UTC+1",
+  "codiceIstat": "074012",
+  "codCatastale": "G187",
+  "targa": "BR",
+  "classificazioneSismica": "zona 4 (sismicità molto bassa)",
+  "classificazioneClimatica": "zona C, 1 259 GG",
+  "patrono": "sant'Oronzo",
+  "giornoFestivo": "26 agosto",
+  "sitoIstituzionale": "http://www.comune.ostuni.br.it"
+}
