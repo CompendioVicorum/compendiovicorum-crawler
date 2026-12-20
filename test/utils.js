@@ -301,6 +301,11 @@ describe('Utils', function () {
     assert.strictEqual(utils.buildImgUrl('//upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Flag_of_Bari.svg/125px-Flag_of_Bari.svg.png'), 'https://upload.wikimedia.org/wikipedia/commons/a/ae/Flag_of_Bari.svg')
   })
 
+  it('buildImgUrl should use upload.wikimedia.org for thumbnails served from thumb.wikimedia.org', function () {
+    assert.strictEqual(utils.buildImgUrl('//thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Bari-Stemma.svg/120px-Bari-Stemma.svg.png?utm_source=it.wikipedia.org&utm_campaign=parser&utm_content=thumbnail'), 'https://upload.wikimedia.org/wikipedia/commons/e/e1/Bari-Stemma.svg')
+    assert.strictEqual(utils.buildImgUrl('//thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Flag_of_Bari.svg/250px-Flag_of_Bari.svg.png?utm_source=it.wikipedia.org&utm_campaign=parser&utm_content=thumbnail'), 'https://upload.wikimedia.org/wikipedia/commons/a/ae/Flag_of_Bari.svg')
+  })
+
   describe('buildCodiciPostali should build the codici postali array from the given string', function () {
     it('with a single codice postale', function () {
       assert.deepEqual(utils.buildCodiciPostali('70032\n'), ['70032'])
