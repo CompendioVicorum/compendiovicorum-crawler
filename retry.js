@@ -1,3 +1,5 @@
+const async = require('async')
+
 const defaults = {
   attempts: 8,
   minDelay: 1000,
@@ -35,3 +37,22 @@ module.exports = function retry (task, options, callback) {
 }
 
 module.exports.defaults = defaults
+
+/**
+ * Create a queue that runs one task at a time, retrying each one like retry().
+ * While a task waits for its next attempt, the tasks behind it wait too, so a
+ * failure such as a 429 slows the whole crawl down instead of just one request.
+ * @returns push(task, options, callback), with the same arguments as retry().
+ */
+module.exports.queue = function () {
+  const queue = async.queue(function (job, done) {
+    module.exports(job.task, job.options, function () {
+      done()
+      job.callback.apply(null, arguments)
+    })
+  }, 1)
+
+  return function push (task, options, callback) {
+    queue.push({ task, options, callback })
+  }
+}

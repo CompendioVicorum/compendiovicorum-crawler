@@ -23,15 +23,20 @@ const mediaWikiClient = new Bot({
   debug: false // is more verbose when set to true
 })
 
+// Wikimedia asks API clients to make requests in series rather than in
+// parallel, so every call goes through one queue.
+const requestQueue = retry.queue()
+
 /**
  * Call the MediaWiki API, retrying with a growing delay when the call fails
- * (e.g. when Wikipedia answers 429 Too Many Requests).
+ * (e.g. when Wikipedia answers 429 Too Many Requests). Calls run one at a
+ * time, and no other call starts while a failed one waits to be retried.
  * @param description What is being loaded, for the logs.
  * @param task A function that makes the call with the given callback.
  * @param callback Called with the call's results, or with its last error.
  */
 function callWithRetry (description, task, callback) {
-  retry(task, {
+  requestQueue(task, {
     onRetry: function (err, attempt, delay) {
       console.log('Loading ' + description + ' failed (' + err.message + '), retrying in ' +
         (delay / 1000) + 's (attempt ' + (attempt + 1) + ' of ' + retry.defaults.attempts + ')')
