@@ -1,0 +1,43 @@
+{
+  "nome": "Campione d'Italia",
+  "stemma": "https://upload.wikimedia.org/wikipedia/commons/9/96/Campione_d%27Italia-Stemma-Coronamenti.svg",
+  "stato": "Italia",
+  "regione": "Lombardia",
+  "provincia": "Como",
+  "sindaco": {
+    "nome": "Luca Frigerio",
+    "partito": "Campione rilancia",
+    "inizioCarica": "25/05/2026"
+  },
+  "latitudine": "45°58′15″N",
+  "longitudine": "8°58′15″E",
+  "altitudine": "273 m s.l.m.",
+  "superficie": "0,9km²",
+  "abitanti": "1 853",
+  "censimento": "31-8-2026",
+  "densita": "2 058,89 ab./km²",
+  "frazioni": [
+    "nessuna"
+  ],
+  "comuniConfinanti": [
+    "Arogno (CH-TI)",
+    "Bissone (CH-TI)",
+    "Lugano (CH-TI)",
+    "Melide (CH-TI)",
+    "Paradiso (CH-TI)"
+  ],
+  "codicePostale": [
+    "22061"
+  ],
+  "prefisso": ".mw-parser-output .lista-none{list-style:none}.mw-parser-output .lista-decimal{list-style:decimal}.mw-parser-output .lista-lower-alpha{list-style:lower-alpha}.mw-parser-output .lista-upper-alpha{list-style:upper-alpha}.mw-parser-output .sinottico .lista-none,.mw-parser-output .lista-none.lista-nomargin{margin-left:0}body.skin-minerva .mw-parser-output .sinottico .lista-none,body.skin-minerva .mw-parser-output .lista-none.lista-nomargin{padding-left:0}body.skin-minerva .mw-parser-output .sinottico .lista-none li{margin-bottom:0}+41 91 (Svizzero)+39 31 (Italiano)",
+  "fusoOrario": "UTC+1",
+  "codiceIstat": "013040",
+  "codCatastale": "B513",
+  "targa": "CO",
+  "classificazioneSismica": "zona 4 (sismicità molto bassa)",
+  "classificazioneClimatica": "zona E, 2 457 GG",
+  "nomeAbitanti": "campionesi",
+  "patrono": "san Zenone",
+  "giornoFestivo": "12 aprile",
+  "sitoIstituzionale": "https://www.comune.campione-d-italia.co.it/"
+}

@@ -1,0 +1,47 @@
+{
+  "nome": "Bolzano",
+  "stemma": "https://upload.wikimedia.org/wikipedia/commons/9/93/ITA_Bolzano_COA.svg",
+  "bandiera": "https://upload.wikimedia.org/wikipedia/it/c/c8/Bolzano-Gonfalone.png",
+  "stato": "Italia",
+  "regione": "Trentino-Alto Adige",
+  "provincia": "Bolzano",
+  "sindaco": {
+    "nome": "Claudio Corrarati",
+    "partito": "indipendente di centro-destra",
+    "inizioCarica": "19/05/2025"
+  },
+  "latitudine": "46°29′53.21″N",
+  "longitudine": "11°21′17.21″E",
+  "altitudine": "262 m s.l.m.",
+  "superficie": "52,29 km²",
+  "abitanti": "107 260",
+  "censimento": "31-8-2026",
+  "densita": "2 051,25 ab./km²",
+  "frazioni": [
+    "nessuna"
+  ],
+  "comuniConfinanti": [
+    "Appiano sulla Strada del Vino",
+    "Cornedo all'Isarco",
+    "Laives",
+    "Nova Ponente",
+    "Renon",
+    "San Genesio Atesino",
+    "Terlano",
+    "Vadena"
+  ],
+  "codicePostale": [
+    "39100"
+  ],
+  "prefisso": "0471",
+  "fusoOrario": "UTC+1",
+  "codiceIstat": "021008",
+  "codCatastale": "A952",
+  "targa": "BZ",
+  "classificazioneSismica": "zona 4 (sismicità molto bassa)",
+  "classificazioneClimatica": "zona E, 2 791 GG",
+  "nomeAbitanti": "(IT) bolzanini(DE) Bozner o Bozener",
+  "patrono": "Maria Assunta, Arrigo da Bolzano",
+  "giornoFestivo": "lunedì di Pentecoste",
+  "sitoIstituzionale": "https://www.comune.bolzano.bz.it/"
+}
