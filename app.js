@@ -14,7 +14,7 @@ const mediaWikiClient = new Bot({
   path: '/w', // path to api.php script
   // Wikimedia throttles generic library user agents, see
   // https://meta.wikimedia.org/wiki/User-Agent_policy
-  userAgent: pkg.name + '/' + pkg.version + ' (https://github.com/' + pkg.repository + ')',
+  userAgent: pkg.name + '/' + pkg.version + ' (' + pkg.homepage + ')',
   debug: false // is more verbose when set to true
 })
 
