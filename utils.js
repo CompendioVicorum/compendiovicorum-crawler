@@ -240,6 +240,9 @@ exports.buildSindaco = function buildSindaco (string) {
 exports.buildImgUrl = function buildImgUrl (string) {
   let stemma = v.first(string, string.lastIndexOf('/'))
   stemma = v.replaceAll(stemma, 'thumb/', '')
+  // Thumbnails are now served from thumb.wikimedia.org, but the original
+  // files are still only on upload.wikimedia.org.
+  stemma = v.replace(stemma, '//thumb.wikimedia.org/', '//upload.wikimedia.org/')
 
   if (!v.startsWith(stemma, 'https:')) {
     stemma = 'https:' + stemma
