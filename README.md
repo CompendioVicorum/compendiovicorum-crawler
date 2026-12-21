@@ -82,10 +82,10 @@ The structure of insterted documents is this:
 If you have issues, just open one [here](https://github.com/CompendioVicorum/compendiovicorum-crawler/issues).
 
 
-[ico-github-actions]: https://github.com/CompendioVicorum/compendiovicorum-crawler/workflows/Run%20tests/badge.svg?branch=master
+[ico-github-actions]: https://github.com/CompendioVicorum/compendiovicorum-crawler/actions/workflows/tests.yml/badge.svg?branch=master
 [ico-snyk]: https://snyk.io/test/github/compendiovicorum/compendiovicorum-crawler/badge.svg
 [ico-standard]: https://img.shields.io/badge/code_style-standard-brightgreen.svg
 
-[link-github-actions]: https://github.com/CompendioVicorum/compendiovicorum-crawler/actions?query=workflow%3A%22Run+tests%22
+[link-github-actions]: https://github.com/CompendioVicorum/compendiovicorum-crawler/actions/workflows/tests.yml?query=branch%3Amaster
 [link-snyk]: https://snyk.io/test/github/compendiovicorum/compendiovicorum-crawler
 [link-standard]: https://standardjs.com
