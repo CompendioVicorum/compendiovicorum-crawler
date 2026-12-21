@@ -20,7 +20,9 @@
     "name": "Davide Pastore",
     "email": "pasdavide@gmail.com"
   },
-  "engine": "node >= 0.10",
+  "engines": {
+    "node": ">=20.18.1"
+  },
   "files": [
     "LICENSE",
     "README.md",
