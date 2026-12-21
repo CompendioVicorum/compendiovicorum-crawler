@@ -1,6 +1,18 @@
 name: Run tests
 
-on: [push]
+on:
+  push:
+  # The full crawl takes about 40 minutes, so it runs weekly (Mondays at 03:00
+  # UTC) and on demand from the Actions tab, not on every push.
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+# A new push cancels the older run of the same branch. The event name keeps a
+# push from cancelling a scheduled or manual crawl.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
 
 jobs:
   # Lint and the tests that need neither Wikipedia nor MongoDB, on every
@@ -34,6 +46,7 @@ jobs:
   # A full crawl of it.wikipedia, then the tests on the crawled data. It runs
   # once: parallel crawls share Wikipedia's rate limit and slow each other down.
   crawl:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
 
     steps:
