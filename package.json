@@ -34,6 +34,8 @@
     "snyk-protect": "snyk protect",
     "prepublish": "npm run snyk-protect",
     "test": "standard && mocha",
+    "test:unit": "mocha --ignore test/test.js",
+    "test:crawl": "mocha test/test.js",
     "standard-check": "standard"
   },
   "snyk": true
