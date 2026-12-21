@@ -124,8 +124,10 @@ describe('Compendio Vicorum', function () {
       assert.strictEqual(item.longitudine, '16°52′00″E')
       assert.strictEqual(item.altitudine, '5 m s.l.m.')
       assert.strictEqual(item.superficie, '116,17 km²')
-      assert.strictEqual(item.abitanti, '315 270')
-      assert.strictEqual(item.densita, '2 713,87 ab./km²')
+      // Population and density are updated on Wikipedia from ISTAT figures,
+      // so only their format is checked.
+      assert.match(item.abitanti, /^\d{1,3}( \d{3})*$/)
+      assert.match(item.densita, /^\d{1,3}( \d{3})*(,\d+)? ab\.\/km²$/)
       assert.deepEqual(item.comuniConfinanti, expectedComuniConfinanti)
       assert.deepEqual(item.codicePostale, utils.generateAllCodPostaliBetweenTwo(121, 132, '70'))
       assert.strictEqual(item.prefisso, '080')
@@ -138,7 +140,7 @@ describe('Compendio Vicorum', function () {
       assert.strictEqual(item.nomeAbitanti, 'baresi')
       assert.strictEqual(item.patrono, 'san Nicola')
       assert.strictEqual(item.giornoFestivo, '8 maggio')
-      assert.strictEqual(item.sitoIstituzionale, 'http://www.comune.bari.it')
+      assert.strictEqual(item.sitoIstituzionale, 'https://www.comune.bari.it')
       done()
     })
   })
